@@ -5,7 +5,6 @@ The Cluster configuration in this analysis was running just one controller, data
 
 # The Controller
 
-
 ## Initializing Phase
 
 ### Determining of the Latest Job ID
@@ -15,12 +14,16 @@ The latest job ID is extracted out of the header record from the **job_state** f
 The Job ID sequence defined internally as the **job_id_sequence** variable is initialized from the startup and is assigned the value of the latest determined job ID from the **job_state** file plus 1. The next processing job gets this value assigned and so on.
 
 ### Recovery of Saved Job State Information
-All saved job state information are recovered from the **job_state** file, so they can be scheduled on the worker nodes.
-
-
+All saved job state information are recovered from the **job_state** file e.g. to schedule pending jobs after a restart of the controller to the worker nodes.
 
 ## Working Phase
 
+### Saving Job State Information
+Job state information are written to disk every five seconds by default. If the slurmctld daemon or hardware fails before state information reaches disk this can result in lost of job state information e.g. jobs are not scheduled on the next startup of the controller hence the job states might not be recovered.
+
+Within that action the current **job_id_sequence** variable is also saved to the **job_state** file.
+
+The threshold for defining the time interval for writing state saves to disk can be configured in the Slurm source code and be changed for that reason just at build time by defining the following global variable **SAVE_MAX_WAIT**.
 
 
 ## Finishing Phase
