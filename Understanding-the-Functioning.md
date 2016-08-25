@@ -5,6 +5,8 @@ The Cluster configuration in this analysis was running just one controller, data
 
 # The Controller
 
+job_state = ???
+
 ## Initializing Phase
 
 ### Determining of the Latest Job ID
