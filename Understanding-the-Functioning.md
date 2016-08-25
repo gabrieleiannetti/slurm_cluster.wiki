@@ -1,7 +1,8 @@
 # Overview
 Some interesting aspects of the functioning of the Slurm Cluster Controller has been analyzed.
 
-The Cluster configuration in this analysis was running just one controller, database daemon, MySQL database and two worker nodes. It is required to run no backup controller and/or database daemon for a better understanding what will happen without a backup component that can take active control when another component is down.
+The Cluster configuration in this analysis was running just one controller, database daemon, MySQL database and two worker nodes.  
+It is required to run no backup controller and/or database daemon for a better understanding what will happen without a backup component that can take active control when another component is down.
 
 # The Controller
 
@@ -22,7 +23,7 @@ All saved job state information are recovered from the **job_state** file e.g. t
 ## Working Phase
 
 ### Saving Job State Information
-Job state information are written to disk every five seconds by default. If the slurmctld daemon or hardware fails before state information reaches disk this can result in lost of job state information e.g. jobs are not scheduled on the next startup of the controller hence the job states might not be recovered.
+Job state information are written to disk every five seconds by default. If the slurmctld process or hardware fails before state information reaches disk this can result in lost of job state information e.g. jobs are not scheduled on the next startup of the controller hence the job states might not be recovered.
 
 Within that action the current **job_id_sequence** variable is also saved to the **job_state** file.
 
@@ -40,3 +41,5 @@ The controller loads database messages from the **dbd.messages** file and transf
 
 ### Writing Database Messages to Disk
 If the database daemon is not reachable the controller will write buffered messages for communicating to the database daemon to the **dbd.messages** file.
+
+> Note: If the controller crashes the database messages which should be communicated to the database daemon for accounting purposes are lost.
