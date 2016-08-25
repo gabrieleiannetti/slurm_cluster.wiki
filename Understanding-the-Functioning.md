@@ -38,5 +38,5 @@ The controller loads database messages from the **dbd.messages** file and transf
 
 ## Finishing Phase
 
-### Flushing of Database Messages to Disk
-If the database daemon is not reachable the controller will write buffered messages for communicating to the database daemon to the **dbd.messages** file on disk.
+### Writing Database Messages to Disk
+If the database daemon is not reachable the controller will write buffered messages for communicating to the database daemon to the **dbd.messages** file.
