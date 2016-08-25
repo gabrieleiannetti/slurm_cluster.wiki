@@ -1,11 +1,12 @@
 # Overview
-Some interesting aspects of the functioning of the Slurm Cluster Controller beyond the obvious informations published has been analyzed.
+Some interesting aspects of the functioning of the Slurm Cluster Controller has been analyzed.
 
 The Cluster configuration in this analysis was running just one controller, database daemon, MySQL database and two worker nodes. It is required to run no backup controller and/or database daemon for a better understanding what will happen without a backup component that can take active control when another component is down.
 
 # The Controller
 
-job_state = ???
+job_state file = ???
+dbd.messages file = ???
 
 ## Initializing Phase
 
@@ -27,5 +28,15 @@ Within that action the current **job_id_sequence** variable is also saved to the
 
 The threshold for defining the time interval for writing state saves to disk can be configured in the Slurm source code and be changed for that reason just at build time by defining the following global variable **SAVE_MAX_WAIT**.
 
+### Purging of Completed Job Information to the Accounting Database
+A purge of finished job information is performed by the controller to the database daemon at least every 5 minutes by default.
+
+The parameter called as **MinJobAge** can be configured in the **slurm.conf** file.
+
+### Transferring Saved Database Messages
+The controller loads database messages from the **dbd.messages** file and transfers them to a previous inactive database daemon when its active again.
 
 ## Finishing Phase
+
+### Flushing of Database Messages to Disk
+If the database daemon is not reachable the controller will write buffered messages for communicating to the database daemon to the **dbd.messages** file on disk.
