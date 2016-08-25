@@ -1,5 +1,5 @@
 # Overview
-Some interesting aspects of the functioning of the Slurm Cluster Controller has been analyzed.
+Some interesting aspects of the functioning of the Slurm Cluster Controller beyond the obvious informations published has been analyzed.
 
 The Cluster configuration in this analysis was running just one controller, database daemon, MySQL database and two worker nodes. It is required to run no backup controller and/or database daemon for a better understanding what will happen without a backup component that can take active control when another component is down.
 
