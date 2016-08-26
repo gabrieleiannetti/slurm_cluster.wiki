@@ -1,4 +1,4 @@
-The following job state informations are related to a cluster job table. 
+The following job state information are related to a cluster job table. 
 
 |Job State   |Description                               |
 | :---:      |     :---:                                |
