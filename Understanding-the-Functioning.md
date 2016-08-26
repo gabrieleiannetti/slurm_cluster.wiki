@@ -44,3 +44,6 @@ If the database daemon is unavailable the controller will write cached messages 
 
 > Note:  
 If the controller crashes the cached database messages for the database daemon are lost.
+
+### Saving the Job ID Sequence
+The **job_id_sequence** is saved to the header record of the **job_state** file.
