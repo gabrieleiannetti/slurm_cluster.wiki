@@ -40,6 +40,7 @@ The controller loads database messages from the **dbd.messages** file and transf
 ## Finishing Phase
 
 ### Writing Database Messages to Disk
-If the database daemon is not reachable the controller will write buffered messages for communicating to the database daemon to the **dbd.messages** file.
+If the database daemon is unavailable the controller will write cached messages for communicating to the database daemon to the **dbd.messages** file.
 
-> Note: If the controller crashes the database messages which should be communicated to the database daemon for accounting purposes are lost.
+> Note:  
+If the controller crashes the cached database messages for the database daemon are lost.
