@@ -1,4 +1,4 @@
-The following job state descriptions are extracted from the **slurm.h.in** file of the source code.
+The following job state informations are related to a cluster job table. 
 
 |Job State   |Description                               |
 | :---:      |     :---:                                |
@@ -12,3 +12,6 @@ The following job state descriptions are extracted from the **slurm.h.in** file 
 |7           | Terminated on node failure               | 
 |8           | Terminated due to preemption             | 
 |9           | Terminated due to node boot failure      |
+
+> Note:  
+The above listed job state definitions and descriptions can be found in the **slurm.h.in** file.
