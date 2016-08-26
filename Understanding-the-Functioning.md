@@ -6,8 +6,9 @@ It is required to run no backup controller and/or database daemon for a better u
 
 # The Controller
 
-job_state file = ???
-dbd.messages file = ???
+The following files are saved under the defined directory path by the parameter *StateSaveLocation* in the **slurm.conf** file:
+* job_state file
+* dbd.messages file
 
 ## Initializing Phase
 
