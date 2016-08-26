@@ -1,6 +1,6 @@
-Slurm version used 14.03.9
-
 This wiki contains the following content:
 
 * [How to install a Slurm Cluster on Debian](https://github.com/gabrieleiannetti/slurm_cluster_wiki/wiki/Installing-a-Slurm-Cluster)
 * [Understanding some of the functioning of the Slurm Cluster](https://github.com/gabrieleiannetti/slurm_cluster_wiki/wiki/Understanding-the-Functioning)
+
+Slurm version used 14.03.9
